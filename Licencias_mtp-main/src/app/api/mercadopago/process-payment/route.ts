@@ -65,7 +65,7 @@ export async function POST(request: NextRequest) {
         'X-Idempotency-Key': `${applicationId}-${Date.now()}`,
       },
       body: JSON.stringify({
-        transaction_amount: 0.10, // PRODUCCIÓN: 180.00
+        transaction_amount: 180.00,
         token,
         description: `Licencia de Funcionamiento - ${app.business_name}`,
         installments: installments || 1,

@@ -37,11 +37,12 @@ export async function POST(request: NextRequest) {
         Authorization: `Bearer ${accessToken}`,
       },
       body: JSON.stringify({
-        transaction_amount: 0.10, // PRODUCCIÓN: 180.00
+        transaction_amount: 180.00,
         description: `Licencia de Funcionamiento - ${app.business_name}`,
         payment_method_id: 'yape',
         payer: { email: 'contribuyente@mpt.gob.pe' },
         external_reference: applicationId,
+        notification_url: `${process.env.NEXT_PUBLIC_BASE_URL ?? 'http://localhost:3000'}/api/mercadopago/webhook`,
       }),
     })
 

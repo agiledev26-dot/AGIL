@@ -1,4 +1,5 @@
 import { createServerClient } from '@supabase/ssr'
+import { createClient } from '@supabase/supabase-js'
 import { cookies } from 'next/headers'
 
 // Cliente Supabase para Server Components y Route Handlers
@@ -29,8 +30,6 @@ export async function createSupabaseServerClient() {
 
 // Cliente con clave de servicio (para Route Handlers que necesitan bypass de RLS)
 export function createSupabaseServiceClient() {
-  // eslint-disable-next-line @typescript-eslint/no-require-imports
-  const { createClient } = require('@supabase/supabase-js')
   return createClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.SUPABASE_SERVICE_ROLE_KEY!,

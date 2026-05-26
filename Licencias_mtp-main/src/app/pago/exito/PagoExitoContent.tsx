@@ -6,7 +6,7 @@ import { createSupabaseBrowserClient } from '@/lib/supabase/client'
 import { Card } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
 import { Input } from '@/components/ui/Input'
-import { CheckCircle, Loader2, Copy, ExternalLink, Mail, Lock, UserPlus } from 'lucide-react'
+import { CheckCircle, Loader2, Copy, ExternalLink, Mail, Lock, UserPlus, FileText } from 'lucide-react'
 import { type Application } from '@/types/database.types'
 
 export default function PagoExitoContent() {
@@ -275,6 +275,30 @@ export default function PagoExitoContent() {
                 <span className="text-slate-400">Estado</span>
                 <span className="text-blue-400 font-medium">Pago confirmado — en cola de inspección</span>
               </div>
+            </div>
+          </Card>
+        )}
+
+        {/* ── Descargar Boleta de Venta ──────────────────────── */}
+        {application && (
+          <Card>
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-full bg-blue-500/20 border border-blue-500/30 flex items-center justify-center">
+                <FileText size={20} className="text-blue-400" />
+              </div>
+              <div className="flex-1">
+                <h3 className="font-semibold text-white">Boleta de Venta Electrónica</h3>
+                <p className="text-xs text-slate-400">Descarga tu comprobante de pago</p>
+              </div>
+              <a
+                href={`/api/recibo/${application.id}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-amber-500/20 border border-amber-500/30 text-amber-400 hover:bg-amber-500/30 transition-colors text-sm font-medium"
+              >
+                <FileText size={16} />
+                Descargar PDF
+              </a>
             </div>
           </Card>
         )}
